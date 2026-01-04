@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LDR Learning Game</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#e3f2fd,#ffffff);
+  margin:0;
+  text-align:center;
+}
+header{
+  background:#1976d2;
+  color:white;
+  padding:15px;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+.step{display:none}
+.step.active{display:block}
+button{
+  padding:12px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  background:#42a5f5;
+  color:white;
+  margin:8px;
+  cursor:pointer;
+}
+button:hover{background:#1e88e5}
+.code{
+  background:#f5f5f5;
+  text-align:left;
+  padding:15px;
+  border-radius:10px;
+  font-size:16px;
+}
+.explain{
+  background:#e3f2fd;
+  padding:15px;
+  border-radius:10px;
+  font-size:18px;
+  margin-top:15px;
+}
+.progress{
+  color:#555;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌞 Learn LDR Step by Step</h1>
+</header>
+
+<div class="container">
+
+<p class="progress" id="progress"></p>
+
+<!-- STEP 1 -->
+<div class="step active">
+<h2>What is an LDR?</h2>
+<p>🌞 LDR feels light</p>
+<p>🌙 LDR feels dark</p>
+<p>It helps Arduino know if it is bright or dark.</p>
+<button onclick="next()">Next ➡</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step">
+<h2>Why do we use LDR?</h2>
+<p>💡 Turn lights ON at night</p>
+<p>📱 Change phone brightness</p>
+<p>🏠 Smart homes</p>
+<button onclick="next()">Next ➡</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step">
+<h2>Build the Circuit</h2>
+
+<img src="ldr.png" alt="LDR Circuit" style="
+  width:80%;
+  max-width:650px;
+  border-radius:15px;
+  box-shadow:0 6px 15px rgba(0,0,0,.2);
+">
+
+<p>🟡 Yellow wire → LED (pin 9)</p>
+<p>🟢 Green wire → GND</p>
+<p>🌞 LDR → A0</p>
+
+<button onclick="next()">Next ➡</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step">
+<h2>Arduino Code</h2>
+
+<pre class="code">
+int ldr = A0;
+int led = 9;
+
+void setup() {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(ldr);
+
+  if(value < 300){
+    digitalWrite(led, HIGH);
+  } else {
+    digitalWrite(led, LOW);
+  }
+}
+</pre>
+
+<button onclick="explain(1)">Explain Line 1</button>
+<button onclick="explain(2)">Explain Line 2</button>
+<button onclick="explain(3)">Explain setup()</button>
+<button onclick="explain(4)">Explain loop()</button>
+
+<div id="box" class="explain"></div>
+
+<button onclick="next()">Next ➡</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="step">
+<h2>What happens?</h2>
+<p>🌞 Light → LED OFF</p>
+<p>🌙 Dark → LED ON</p>
+
+<h2>🎉 Great Job!</h2>
+<p>You built and understood an LDR circuit.</p>
+</div>
+
+</div>
+
+<script>
+let step=0;
+const steps=document.querySelectorAll(".step");
+
+function show(){
+  steps.forEach(s=>s.classList.remove("active"));
+  steps[step].classList.add("active");
+  document.getElementById("progress").textContent =
+    "Step " + (step+1) + " / " + steps.length;
+}
+function next(){
+  if(step < steps.length-1){
+    step++;
+    show();
+  }
+}
+
+function explain(n){
+  const box=document.getElementById("box");
+  if(n===1)
+    box.innerHTML="🔵 <b>int ldr = A0;</b><br>The LDR is connected to A0.<br>Arduino reads light from here 👀";
+  if(n===2)
+    box.innerHTML="🟡 <b>int led = 9;</b><br>The LED is connected to pin 9 💡";
+  if(n===3)
+    box.innerHTML="⚙️ <b>setup()</b><br>Runs one time.<br>Tells Arduino the LED is OUTPUT.";
+  if(n===4)
+    box.innerHTML="🔁 <b>loop()</b><br>Arduino checks light again and again.<br>Dark → LED ON<br>Light → LED OFF";
+}
+show();
+</script>
+
+</body>
+</html>
